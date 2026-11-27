@@ -1,0 +1,10 @@
+{
+  "name": "lepestok",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build-worker.mjs"
+  }
+}

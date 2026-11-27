@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f0">
+  <title>Оформление подписки — Лепесток</title>
+  <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/shop.js"></script>
+</head>
+<body data-page="order">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Лепесток — главная"><img src="assets/flower.svg" alt="" width="30" height="30">Лепесток</a>
+    <nav class="main-nav" aria-label="Главное меню"><a href="index.html#how">Как это работает</a><a href="bouquets.html">Букеты</a><a href="index.html#terms">Условия</a></nav>
+    <a class="button outline header-action" href="order.html" aria-current="page">Оформить <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main id="main" class="wrap interior">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Оформление</span></nav>
+    <div class="interior-heading">
+      <p class="eyebrow">Цветочная подписка</p>
+      <h1>Оформить <em>подписку</em></h1>
+      <p>Оставьте заявку, и мы свяжемся с вами, чтобы подтвердить первую доставку и согласовать оплату.</p>
+    </div>
+    <noscript><p>Для оформления заявки включите JavaScript.</p></noscript>
+    <div class="checkout">
+      <form id="order-form" class="order-form" action="/api/orders" method="post">
+        <fieldset class="form-panel">
+          <legend>Ваш букет</legend>
+          <label for="bouquet">Стиль букета</label>
+          <select id="bouquet" name="bouquet" required></select>
+          <label for="palette">Оттенки</label>
+          <select id="palette" name="palette">
+            <option value="bouquet">Как на фото букета</option><option value="soft">Нежные и пастельные</option><option value="bright">Яркие и насыщенные</option><option value="white">Белые и кремовые</option><option value="florist">На выбор флориста</option>
+          </select>
+          <div class="flower-options" role="group" aria-labelledby="flower-label">
+            <span id="flower-label" class="field-label">Любимые цветы <small> · по желанию</small></span>
+            <div class="flower-chips" id="flower-chips"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-panel">
+          <legend>Контакты и доставка</legend>
+          <div class="fields-row">
+            <div><label for="name">Имя</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Ваше имя" required maxlength="80"></div>
+            <div><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+374 00 000 000" required minlength="7" maxlength="24" aria-describedby="phone-hint"><small id="phone-hint" class="visually-hidden">Укажите телефон с кодом страны или города</small></div>
+          </div>
+          <label for="address">Адрес в Ереване</label>
+          <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Улица, дом, квартира" required maxlength="220">
+          <label for="date">Желаемая дата первой доставки</label>
+          <input id="date" name="date" type="date" required>
+          <label for="comment">Комментарий <small>· по желанию</small></label>
+          <textarea id="comment" name="comment" rows="3" maxlength="600" placeholder="Например, если нужно уточнить подъезд или удобное время"></textarea>
+        </fieldset>
+        <label class="consent"><input type="checkbox" name="consent" required><span>Я согласен с <a href="index.html#terms" target="_blank" rel="noopener">условиями подписки</a> и разрешаю использовать мои контактные данные для обработки заказа.</span></label>
+        <p class="form-message" id="form-error" role="alert" hidden></p>
+        <button class="button primary submit" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
+        <p class="muted submit-note">Оплату согласуем после подтверждения заявки.</p>
+      </form>
+
+      <aside class="order-summary" aria-labelledby="summary-title">
+        <img id="summary-image" src="assets/seasonal.jpg" width="460" height="460" alt="">
+        <div class="summary-content">
+          <p class="eyebrow">Ваша подписка</p>
+          <h2 id="summary-title">Выбор флориста</h2>
+          <dl><div><dt>Букеты</dt><dd>4 букета</dd></div><div><dt>Доставка по Еревану</dt><dd>Раз в неделю</dd></div></dl>
+          <div class="summary-total"><span>Итого за 4 недели</span><strong>20 000 ֏</strong></div>
+        </div>
+      </aside>
+    </div>
+    <section id="success" class="confirmation" hidden aria-labelledby="success-title">
+      <img src="assets/flower.svg" alt="" width="42" height="42">
+      <h2 id="success-title" tabindex="-1">Заявка отправлена</h2>
+      <p>Номер заявки <strong id="order-number"></strong>. Свяжемся с вами по указанному телефону, чтобы подтвердить доставку и обсудить оплату.</p>
+      <a class="button outline" href="index.html">На главную <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><img src="assets/flower.svg" alt="" width="27" height="27">Лепесток</a><span>Цветочная подписка · Ереван</span><a href="index.html#terms">Условия подписки</a></div></footer>
+</body>
+</html>

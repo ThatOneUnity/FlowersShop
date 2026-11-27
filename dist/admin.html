@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Заявки — Лепесток</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/catalog.js"></script><script defer src="assets/admin.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><img src="assets/flower.svg" alt="" width="30" height="30">Лепесток</a></div></header>
+  <main class="wrap interior">
+    <div class="interior-heading"><h1>Заявки</h1><p>Последние 200 заявок на подписку.</p></div>
+    <form id="admin-form" class="order-form admin-login">
+      <label for="admin-key">Ключ доступа</label>
+      <input id="admin-key" type="password" required autocomplete="off">
+      <button class="button primary" type="submit">Показать заявки</button>
+    </form>
+    <p id="admin-status" class="admin-status" role="status"></p>
+    <div id="admin-orders" class="admin-orders"></div>
+  </main>
+</body>
+</html>
