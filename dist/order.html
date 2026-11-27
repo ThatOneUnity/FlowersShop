@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#faf7f0">
   <title>Оформление подписки — Лепесток</title>
   <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/catalog.js"></script>
-  <script defer src="assets/shop.js"></script>
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <script defer src="assets/catalog.js?v=3"></script>
+  <script defer src="assets/shop.js?v=3"></script>
 </head>
 <body data-page="order">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -30,7 +30,7 @@
         <fieldset class="form-panel">
           <legend>Ваш букет</legend>
           <label for="bouquet">Стиль букета</label>
-          <select id="bouquet" name="bouquet" required></select>
+          <select id="bouquet" name="bouquet" required><option value="">Загружаем букеты…</option></select>
           <label for="palette">Оттенки</label>
           <select id="palette" name="palette">
             <option value="bouquet">Как на фото букета</option><option value="soft">Нежные и пастельные</option><option value="bright">Яркие и насыщенные</option><option value="white">Белые и кремовые</option><option value="florist">На выбор флориста</option>
@@ -56,17 +56,17 @@
         </fieldset>
         <label class="consent"><input type="checkbox" name="consent" required><span>Я согласен с <a href="index.html#terms" target="_blank" rel="noopener">условиями подписки</a> и разрешаю использовать мои контактные данные для обработки заказа.</span></label>
         <p class="form-message" id="form-error" role="alert" hidden></p>
-        <button class="button primary submit" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
+        <button class="button primary submit" type="submit" disabled>Отправить заявку <span aria-hidden="true">↗</span></button>
         <p class="muted submit-note">Оплату согласуем после подтверждения заявки.</p>
       </form>
 
       <aside class="order-summary" aria-labelledby="summary-title">
-        <img id="summary-image" src="assets/seasonal.jpg" width="460" height="460" alt="">
+        <img id="summary-image" width="460" height="460" alt="" hidden>
         <div class="summary-content">
           <p class="eyebrow">Ваша подписка</p>
-          <h2 id="summary-title">Выбор флориста</h2>
+          <h2 id="summary-title">Выберите букет</h2>
           <dl><div><dt>Букеты</dt><dd>4 букета</dd></div><div><dt>Доставка по Еревану</dt><dd>Раз в неделю</dd></div></dl>
-          <div class="summary-total"><span>Итого за 4 недели</span><strong>20 000 ֏</strong></div>
+          <div class="summary-total"><span>Итого за 4 недели</span><strong id="summary-price">—</strong></div>
         </div>
       </aside>
     </div>

@@ -17,10 +17,12 @@ for (const path of publicPaths) {
 }
 
 const catalog = await readFile(new URL('assets/catalog.js', publicRoot), 'utf8');
-const app = (await readFile(new URL('app.mjs', root), 'utf8')).replace(/^import[^\n]*\n/, '');
+const statuses = await readFile(new URL('assets/order-status.js', publicRoot), 'utf8');
+const modules = await Promise.all(['database.mjs', 'staff.mjs', 'dashboard.mjs', 'products.mjs', 'app.mjs'].map(async (path) =>
+  (await readFile(new URL(path, root), 'utf8')).replace(/^import[^\n]*\n/gm, '')));
 const siteFiles = await readFile(new URL('site-files.mjs', root), 'utf8');
 const worker = await readFile(new URL('worker.mjs', root), 'utf8');
 const output = new URL('server/', publicRoot);
 await mkdir(output, { recursive: true });
 await writeFile(new URL('index.js', output),
-  [catalog, app, siteFiles, `const files = ${JSON.stringify(files)};`, worker].join('\n'));
+  [catalog, statuses, ...modules, siteFiles, `const files = ${JSON.stringify(files)};`, worker].join('\n'));

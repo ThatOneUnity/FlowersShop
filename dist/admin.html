@@ -4,21 +4,160 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Заявки — Лепесток</title>
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/catalog.js"></script><script defer src="assets/admin.js"></script>
+  <meta name="theme-color" content="#f8f7f4">
+  <title>Кабинет флориста — Лепесток</title>
+  <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/admin.css?v=3">
+  <script defer src="assets/catalog.js?v=3"></script>
+  <script defer src="assets/order-status.js?v=3"></script>
+  <script defer src="assets/admin-products.js?v=3"></script>
+  <script defer src="assets/admin.js?v=3"></script>
 </head>
 <body>
-  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><img src="assets/flower.svg" alt="" width="30" height="30">Лепесток</a></div></header>
-  <main class="wrap interior">
-    <div class="interior-heading"><h1>Заявки</h1><p>Последние 200 заявок на подписку.</p></div>
-    <form id="admin-form" class="order-form admin-login">
-      <label for="admin-key">Ключ доступа</label>
-      <input id="admin-key" type="password" required autocomplete="off">
-      <button class="button primary" type="submit">Показать заявки</button>
-    </form>
-    <p id="admin-status" class="admin-status" role="status"></p>
-    <div id="admin-orders" class="admin-orders"></div>
-  </main>
+  <div class="login-screen" id="login-screen">
+    <main class="login-card">
+      <a class="cabinet-brand" href="index.html"><img src="assets/flower.svg" alt="" width="33" height="33">Лепесток</a>
+      <h1>Кабинет флориста</h1>
+      <p>Войдите, чтобы открыть заявки и календарь доставок.</p>
+      <form id="login-form" class="stack" method="post" action="/api/admin/login">
+        <label>Логин <input name="login" autocomplete="username" required maxlength="32"></label>
+        <label>Пароль <input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+        <p class="error" id="login-error" role="alert" hidden></p>
+        <button class="btn primary" id="login-submit" type="submit" disabled>Войти <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="startup" class="muted login-startup" role="status">Если кнопка «Войти» не активна, обновите страницу.</p>
+      <noscript><p>Для входа включите JavaScript в браузере.</p></noscript>
+      <a class="text-link" href="index.html">← На сайт</a>
+    </main>
+  </div>
+
+  <div class="cabinet" id="cabinet" hidden>
+    <aside class="sidebar">
+      <a class="cabinet-brand" href="index.html"><img src="assets/flower.svg" alt="" width="30" height="30">Лепесток</a>
+      <nav id="navigation" aria-label="Разделы кабинета">
+        <a href="#orders" data-view="orders"><span class="nav-icon" aria-hidden="true">▤</span> Заявки</a>
+        <a href="#calendar" data-view="calendar"><span class="nav-icon" aria-hidden="true">▦</span> Календарь</a>
+        <a href="#archive" data-view="archive"><span class="nav-icon" aria-hidden="true">▣</span> Архив</a>
+        <a href="#products" data-view="products" id="products-link" hidden><span class="nav-icon" aria-hidden="true">✿</span> Товары</a>
+        <a href="#staff" data-view="staff" id="staff-link" hidden><span class="nav-icon" aria-hidden="true">♧</span> Команда</a>
+      </nav>
+      <a href="index.html" class="to-shop">Открыть сайт <span aria-hidden="true">↗</span></a>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span>Кабинет флориста</span>
+        <div class="profile"><span id="profile-name"></span><button class="btn quiet small" type="button" id="logout">Выйти</button></div>
+      </header>
+      <main class="main-panel" id="main">
+        <header class="page-heading">
+          <div><h1 id="page-title" tabindex="-1">Заявки</h1><p id="page-description"></p></div>
+          <button class="btn quiet" type="button" id="refresh">Обновить <span aria-hidden="true">↻</span></button>
+        </header>
+        <p class="error" role="alert" id="page-error" hidden></p>
+
+        <section id="order-view" aria-labelledby="page-title">
+          <div id="stats" class="stats" aria-label="Заявки по статусам"></div>
+          <div class="surface">
+            <form class="filters" id="filters" role="search">
+              <label class="search-field"><span class="sr-only">Поиск по заявкам</span><input type="search" name="q" maxlength="120" placeholder="Номер, имя, телефон или адрес"></label>
+              <label><span class="sr-only">Статус</span><select name="status" aria-label="Фильтр по статусу"><option value="">Все статусы</option></select></label>
+              <label><span class="sr-only">Ответственный</span><select name="assignment" aria-label="Ответственный"><option value="">Все сотрудники</option><option value="mine">Мои заявки</option><option value="unassigned">Без ответственного</option></select></label>
+              <button class="btn quiet" type="submit">Найти</button>
+            </form>
+            <div class="table-scroll">
+              <table class="order-table">
+                <thead><tr><th scope="col">Заявка</th><th scope="col">Клиент / букет</th><th scope="col">Ближайшая доставка</th><th scope="col">Статус</th><th scope="col">Ответственный</th><th scope="col"><span class="sr-only">Действие</span></th></tr></thead>
+                <tbody id="order-rows"></tbody>
+              </table>
+            </div>
+            <p class="empty" id="orders-empty" hidden>Заявок по этим условиям пока нет.</p>
+            <div class="pagination"><span id="page-count" role="status"></span><div><button class="btn quiet small" type="button" id="prev-page">Назад</button> <button class="btn quiet small" type="button" id="next-page">Далее</button></div></div>
+          </div>
+        </section>
+
+        <section id="calendar-view" aria-labelledby="page-title" hidden>
+          <div class="reminder-bar" id="reminder-bar" aria-label="Напоминания о доставках"></div>
+          <div class="calendar-layout">
+            <div class="surface calendar">
+              <div class="calendar-toolbar">
+                <div class="month-nav"><button class="btn quiet icon" type="button" id="prev-month" aria-label="Предыдущий месяц">‹</button><h2 id="month-title"></h2><button class="btn quiet icon" type="button" id="next-month" aria-label="Следующий месяц">›</button></div>
+                <button class="btn quiet small" type="button" id="today">Сегодня</button>
+              </div>
+              <div class="calendar-scroll">
+                <div class="weekday-grid" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+                <div class="calendar-grid" id="calendar-grid"></div>
+              </div>
+              <div class="calendar-legend"><span><i class="dot-plan"></i> Запланировано</span><span><i class="dot-done"></i> Доставлено</span><span><i class="dot-late"></i> Просрочено</span></div>
+            </div>
+            <aside class="surface agenda">
+              <div class="agenda-heading"><h2 id="agenda-title"></h2><p id="agenda-meta"></p></div>
+              <label class="calendar-assignment"><input id="mine-calendar" type="checkbox"> Только мои доставки</label>
+              <div id="agenda-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="products-view" aria-labelledby="page-title" hidden>
+          <div class="products-layout">
+            <div class="surface internal-panel">
+              <div class="products-heading"><h2>Букеты</h2><button class="btn quiet small" id="product-new" type="button">Добавить букет</button></div>
+              <div id="product-rows" class="product-rows"></div>
+            </div>
+            <div class="surface internal-panel">
+              <h2 id="product-title" tabindex="-1">Новый букет</h2>
+              <form id="product-form" class="stack">
+                <label>Название <input name="name" maxlength="100" required></label>
+                <label>Описание <textarea name="notes" rows="3" maxlength="500"></textarea></label>
+                <div class="product-fields">
+                  <label>Цена за 4 недели, ֏ <input name="price" type="number" min="1" max="100000000" step="1" required></label>
+                  <label>Категория <select name="group"><option value="soft">Нежные</option><option value="bright">Яркие</option><option value="seasonal">Сезонные</option></select></label>
+                  <label>Порядок показа <input name="sortOrder" type="number" min="0" max="9999" value="100" step="1" required></label>
+                </div>
+                <div class="product-photo">
+                  <img id="product-photo-preview" src="assets/flower.svg" alt="Предпросмотр фото букета" width="110" height="110">
+                  <div class="stack">
+                    <label>Фото букета <input id="product-photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
+                    <button class="btn quiet small" id="product-photo-remove" type="button" hidden>Убрать загруженное фото</button>
+                  </div>
+                </div>
+                <label class="product-visible"><input name="active" type="checkbox" checked> Показывать в каталоге</label>
+                <p class="error" id="product-error" role="alert" hidden></p>
+                <p class="product-feedback" id="product-feedback" role="status" hidden></p>
+                <div><button class="btn primary" id="product-save" type="submit">Сохранить букет</button></div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="staff-view" aria-labelledby="page-title" hidden>
+          <div class="staff-layout">
+            <div class="surface internal-panel">
+              <h2>Флористы</h2><div id="staff-rows"></div>
+            </div>
+            <div class="surface internal-panel">
+              <h2>Добавить сотрудника</h2>
+              <form id="staff-form" class="stack">
+                <label>Имя <input name="name" maxlength="80" required autocomplete="off"></label>
+                <label>Логин <input name="login" minlength="3" maxlength="32" pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]{2,31}" required autocomplete="off" placeholder="Например, anna"></label>
+                <label>Пароль <input name="password" type="password" minlength="12" maxlength="200" required autocomplete="new-password" placeholder="От 12 символов"></label>
+                <button class="btn primary" type="submit">Создать аккаунт</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="order-dialog" class="order-dialog" aria-labelledby="detail-title">
+    <header class="drawer-header">
+      <div><p class="overline">Подписка</p><h2 id="detail-title">Заявка</h2></div>
+      <button type="button" class="btn quiet icon" id="close-detail" aria-label="Закрыть заявку">×</button>
+    </header>
+    <div class="drawer-body">
+      <p class="error" id="detail-error" role="alert" hidden></p>
+      <div id="detail-body"></div>
+    </div>
+  </dialog>
 </body>
 </html>

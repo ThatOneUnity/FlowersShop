@@ -7,9 +7,9 @@
   <meta name="description" content="Выберите букет, цветы и оттенки для цветочной подписки «Лепесток».">
   <title>Букеты — Лепесток</title>
   <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/catalog.js"></script>
-  <script defer src="assets/shop.js"></script>
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <script defer src="assets/catalog.js?v=3"></script>
+  <script defer src="assets/shop.js?v=3"></script>
 </head>
 <body data-page="catalog">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -32,9 +32,10 @@
         <button type="button" aria-pressed="false" data-filter="bright">Яркие</button>
         <button type="button" aria-pressed="false" data-filter="seasonal">Сезонные</button>
       </div>
-      <p class="catalog-price"><strong>20 000 ֏</strong> за 4 недели</p>
+      <p class="catalog-price" id="catalog-price" hidden><strong data-catalog-min></strong> за 4 недели</p>
     </div>
     <p id="catalog-status" class="visually-hidden" role="status"></p>
+    <p id="catalog-message" class="catalog-note" role="status">Загружаем букеты…</p>
     <div class="catalog-grid" id="bouquets"></div>
     <noscript><p>Включите JavaScript, чтобы выбрать букет.</p></noscript>
     <p class="catalog-note">Фото показывают стиль букета. Точный состав зависит от сезона.</p>

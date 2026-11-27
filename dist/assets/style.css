@@ -111,6 +111,8 @@ em { color: var(--accent); font-weight: inherit; }
 .bouquet-body { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 12px; padding: 16px 17px 17px; }
 .bouquet-body h2 { font: normal clamp(21px, 2.6vw, 32px)/1.05 var(--serif); letter-spacing: -.04em; margin-bottom: 6px; }
 .bouquet-body p { color: var(--muted); font-size: 14px; }
+.bouquet-body .product-price { margin-top: 7px; color: var(--accent-dark); }
+#preview-status { margin-top: 8px; }
 .bouquet-body .button { min-height: 41px; padding: 8px 15px; align-self: start; }
 .catalog-note { margin-top: 22px; color: var(--muted); font-size: 14px; }
 
